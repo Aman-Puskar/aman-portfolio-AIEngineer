@@ -332,6 +332,7 @@ function Hero() {
                       '--orbit-duration': `${duration}s`,
                       '--orbit-delay': `-${delay}s`,
                       '--orbit-direction': 'normal',
+                      '--orbit-angle': `${(lanePosition / laneItemCount) * 360}deg`,
                     }}
                   >
                     <span
