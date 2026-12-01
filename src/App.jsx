@@ -316,19 +316,22 @@ function Hero() {
               ))}
               {orbitItems.map((item, i) => {
                 const Icon = item.icon;
-                const lane = orbitLanes[i % orbitLanes.length];
-                const duration = 120 + ((i * 29 + 17) % 61);
-                const delay = (i * 23 + 11) % duration;
+                const laneIndex = i % orbitLanes.length;
+                const lane = orbitLanes[laneIndex];
+                const lanePosition = Math.floor(i / orbitLanes.length);
+                const laneItemCount = Math.ceil((orbitItems.length - laneIndex) / orbitLanes.length);
+                const duration = 150 + laneIndex * 15;
+                const delay = (lanePosition / laneItemCount) * duration;
                 return (
                   <span
                     key={item.name}
-                    className={`orbit-satellite orbit-satellite-${(i % orbitLanes.length) + 1}`}
+                    className={`orbit-satellite orbit-satellite-${laneIndex + 1}`}
                     style={{
                       '--orbit-diameter': lane.diameter,
                       '--orbit-squash': lane.squash,
                       '--orbit-duration': `${duration}s`,
                       '--orbit-delay': `-${delay}s`,
-                      '--orbit-direction': i % 2 === 0 ? 'normal' : 'reverse',
+                      '--orbit-direction': 'normal',
                     }}
                   >
                     <span

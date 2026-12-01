@@ -357,6 +357,7 @@ p {
 
 .orbit-track,
 .orbit-satellite {
+  --orbit-rise: 0px;
   position: absolute;
   left: 50%;
   top: 50%;
@@ -368,18 +369,33 @@ p {
 }
 
 .orbit-track {
-  transform: translate(-50%, -50%) rotateX(var(--orbit-tilt)) scaleY(var(--orbit-squash));
+  transform: translate(-50%, calc(-50% + var(--orbit-rise))) rotateX(var(--orbit-tilt)) scaleY(var(--orbit-squash));
   border: 1px solid rgba(133, 160, 174, 0.2);
   box-shadow: 0 0 12px rgba(70, 111, 130, 0.035);
   pointer-events: none;
+}
+
+.orbit-track-1,
+.orbit-satellite-1 {
+  --orbit-rise: -32px;
 }
 
 .orbit-track-2 {
   border-color: rgba(133, 160, 174, 0.15);
 }
 
+.orbit-track-2,
+.orbit-satellite-2 {
+  --orbit-rise: 0px;
+}
+
 .orbit-track-3 {
   border-color: rgba(133, 160, 174, 0.11);
+}
+
+.orbit-track-3,
+.orbit-satellite-3 {
+  --orbit-rise: 32px;
 }
 
 .orbit-satellite {
@@ -580,6 +596,16 @@ p {
   .orbit-satellite-3 {
     width: 85%;
     height: 85%;
+  }
+
+  .orbit-track-1,
+  .orbit-satellite-1 {
+    --orbit-rise: -20px;
+  }
+
+  .orbit-track-3,
+  .orbit-satellite-3 {
+    --orbit-rise: 20px;
   }
 }
 
@@ -1341,10 +1367,10 @@ p {
 /* Keyframes */
 @keyframes orbit-travel {
   from {
-    transform: translate(-50%, -50%) rotateX(var(--orbit-tilt)) scaleY(var(--orbit-squash)) rotateZ(0deg);
+    transform: translate(-50%, calc(-50% + var(--orbit-rise))) rotateX(var(--orbit-tilt)) scaleY(var(--orbit-squash)) rotateZ(0deg);
   }
   to {
-    transform: translate(-50%, -50%) rotateX(var(--orbit-tilt)) scaleY(var(--orbit-squash)) rotateZ(360deg);
+    transform: translate(-50%, calc(-50% + var(--orbit-rise))) rotateX(var(--orbit-tilt)) scaleY(var(--orbit-squash)) rotateZ(360deg);
   }
 }
 
